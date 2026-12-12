@@ -31,15 +31,17 @@ window.AI_OFFICE_CONFIG = {
 - **저장소**: https://github.com/YamSam92/ai-office-web (Public)
 - **Pages**: `main` / `/` 에서 배포 중 → https://happy-wedding.ai.kr/ai-office-web/
   (계정의 사용자 사이트에 커스텀 도메인이 걸려 있어 `yamsam92.github.io/ai-office-web/` 도 이 주소로 넘어온다.)
+- **릴레이(Render)**: https://ai-office-relay-76an.onrender.com — Free 플랜($0/month), singapore
+  (Render 프로젝트 `ai-office`, Blueprint 로 배포)
 - **OAuth 클라이언트**: Google Cloud 프로젝트 `history-council-20261014-e7c9` > 이름 **AI 비서실 대시보드**
   - 클라이언트 ID는 `config.js` 에 들어 있다.
   - 승인된 JavaScript 원본: `https://happy-wedding.ai.kr`, `https://yamsam92.github.io`, `http://localhost:8080`
 
 ## 남은 준비 순서
 
-1. Render 에 `ai-office-relay` 를 배포하고 그 주소를 `config.js` 의 `relayUrl` 에 넣는다(커밋 → Pages 자동 반영).
-2. Render 환경변수에 `ALLOWED_ORIGINS`(대시보드 주소)를 넣는다.
-3. 대시보드에 접속해 구글 로그인 → 탭1에서 1회 질문이 답을 받는지 확인한다.
+1. ~~Render 배포~~ → 완료. `config.js` 의 `relayUrl` 에 주소가 들어 있다.
+2. 대시보드에 접속해 구글 로그인 → 탭1에서 1회 질문이 답을 받는지 확인한다.
+3. 자주 쓰면 Render Free 가 잠들어 첫 응답이 30~60초 걸린다(정상).
 
 ## GitHub Pages
 
