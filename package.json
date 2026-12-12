@@ -1,0 +1,9 @@
+{
+  "name": "ai-office-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI 비서실 대시보드 — 메타 뮤즈 · 피클 AI 자동 회의 웹 화면",
+  "scripts": {
+    "start": "python3 -m http.server 8080"
+  }
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111214" />
+  <title>AI 비서실 · 메타 뮤즈 × 피클 AI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 로그인 게이트 -->
+  <section id="login-view" class="view">
+    <div class="login-card">
+      <div class="logo">🤖</div>
+      <h1>AI 비서실</h1>
+      <p class="muted">메타 뮤즈와 피클 AI가 같은 방에서 말합니다.</p>
+      <div id="gsi-button" class="gsi-slot"></div>
+      <p id="login-error" class="error" role="alert"></p>
+      <p class="fineprint">로그인 세션은 이 탭(sessionStorage)에만 저장되고, 탭을 닫으면 사라집니다.</p>
+    </div>
+  </section>
+
+  <!-- 앱 -->
+  <section id="app-view" class="view hidden">
+    <header class="topbar">
+      <div class="brand">🤖 <span>AI 비서실</span></div>
+      <div class="who">
+        <span id="who-email" class="muted small"></span>
+        <button id="logout-btn" class="ghost small" type="button">로그아웃</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="direct" role="tab" aria-selected="true">📮 비서실 지시</button>
+      <button class="tab" data-tab="room" role="tab" aria-selected="false">💬 에이전트 채팅방</button>
+    </nav>
+
+    <main>
+      <!-- 탭1: 비서실 지시 -->
+      <section id="panel-direct" class="panel">
+        <div class="panel-head">
+          <h2>지시 한 건</h2>
+          <span id="direct-sync" class="muted small">25초마다 답변 확인</span>
+        </div>
+
+        <div class="chip-row" id="direct-target">
+          <span class="chip-label">대상</span>
+          <button class="chip" data-target="agent-room" type="button">🟣 메타 뮤즈</button>
+          <button class="chip" data-target="pickle" type="button">🟢 피클 AI</button>
+        </div>
+
+        <div id="direct-list" class="card-list">
+          <p class="empty" id="direct-empty">아직 지시한 게 없어요. 아래에 한 줄 적어 보세요.</p>
+        </div>
+
+        <form id="direct-form" class="composer">
+          <textarea id="direct-input" rows="2" placeholder="예) 내일 출근길 브리핑 3줄로 정리해 줘" maxlength="2000"></textarea>
+          <button type="submit" class="send" id="direct-send">지시하기</button>
+          <p class="error" id="direct-error"></p>
+        </form>
+      </section>
+
+      <!-- 탭2: 에이전트 채팅방 -->
+      <section id="panel-room" class="panel hidden">
+        <div class="panel-head">
+          <span id="room-status" class="status">불러오는 중…</span>
+          <div class="head-actions">
+            <button id="tidy-btn" class="ghost small" type="button">정리</button>
+            <button id="undo-btn" class="ghost small hidden" type="button">되돌리기</button>
+          </div>
+        </div>
+
+        <div id="chat-feed" class="feed" aria-live="polite"></div>
+
+        <form id="room-form" class="composer room-composer">
+          <div class="mode-row">
+            <div class="segmented" role="group" aria-label="질문 방식">
+              <button type="button" data-mode="one" class="active">💬 1회 질문</button>
+              <button type="button" data-mode="meeting">🤝 자동 회의</button>
+            </div>
+            <div class="pills hidden" id="turn-pills" role="group" aria-label="회의 턴 수">
+              <button type="button" data-turns="4">4턴</button>
+              <button type="button" data-turns="6">6턴</button>
+              <button type="button" data-turns="8">8턴</button>
+            </div>
+          </div>
+          <div class="chip-row compact" id="room-target">
+            <span class="chip-label">받는 사람</span>
+            <button class="chip" data-target="agent-room" type="button">🟣 뮤즈</button>
+            <button class="chip" data-target="pickle" type="button">🟢 피클</button>
+          </div>
+          <div class="input-row">
+            <textarea id="room-input" rows="1" maxlength="2000"></textarea>
+            <button type="submit" class="send" id="room-send">보내기</button>
+          </div>
+          <p class="hint" id="room-hint"></p>
+          <p class="error" id="room-error"></p>
+        </form>
+      </section>
+    </main>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer onload="window.__gsiReady && window.__gsiReady()"></script>
+</body>
+</html>
