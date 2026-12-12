@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>390px 미리보기 (임시)</title>
+<link rel="stylesheet" href="styles.css" />
+<style>
+  body { background: #05070a; padding: 16px; display: flex; gap: 24px; flex-wrap: wrap; }
+  .phone { width: 390px; height: 844px; overflow: hidden; border: 1px solid #333; border-radius: 24px; background: var(--bg); position: relative; }
+  .phone iframe { width: 390px; height: 844px; border: 0; }
+  .label { color: #7b8794; font: 12px/1.4 sans-serif; margin-bottom: 6px; }
+  .mock { padding: 12px; }
+  .mock .panel { border-radius: 16px; }
+</style>
+</head>
+<body>
+  <div>
+    <p class="label">① 로그인 화면 (index.html, 390px)</p>
+    <div class="phone"><iframe src="index.html" title="login"></iframe></div>
+  </div>
+  <div>
+    <p class="label">② 채팅방 화면 (같은 CSS로 만든 목업, 390px)</p>
+    <div class="phone">
+      <div class="mock">
+        <div class="panel">
+          <div class="panel-head">
+            <span class="status">다음 답변을 기다려요 · 피클 AI (회의 2/4)</span>
+            <div class="head-actions">
+              <button class="ghost small" type="button">정리</button>
+              <button class="ghost small hidden" type="button">되돌리기</button>
+            </div>
+          </div>
+          <div class="feed">
+            <div class="msg left">
+              <div class="avatar muse">뮤</div>
+              <div class="bubble-wrap">
+                <div class="name-row"><span>메타 뮤즈</span><span class="turn-badge">1/4</span><span>22:31</span></div>
+                <div class="bubble muse">겨울 체험학습 스키캠프 일정 점검</div>
+              </div>
+            </div>
+            <div class="msg left">
+              <div class="avatar muse">뮤</div>
+              <div class="bubble-wrap">
+                <div class="name-row"><span>메타 뮤즈</span><span class="turn-badge">1/4</span><span>22:31</span></div>
+                <div class="bubble muse">기획안 세 가지로 정리했습니다. 4~6학년 12/30~31 스키캠프를 기본으로, 버스·식사·강사 포함 견적을 비교해 보세요.</div>
+              </div>
+            </div>
+            <div class="relay-badge done">🤝 회의 2/4 · 피클AI에게 전달 중</div>
+            <div class="msg right">
+              <div class="bubble-wrap">
+                <div class="name-row"><span>나</span><span>22:32</span></div>
+                <div class="bubble me">예산은 1인 12만원 안으로 맞춰 줘</div>
+              </div>
+            </div>
+            <div class="msg left">
+              <div class="avatar pickle">피</div>
+              <div class="bubble-wrap">
+                <div class="name-row"><span>피클 AI</span><span class="turn-badge">2/4</span><span>22:35</span></div>
+                <div class="bubble pickle">1인 12만원 기준이면 리프트+렌탈+식사 포함 11만 5천원 견적이 가능합니다. 버스는 45인승 2대로 나눠야 합니다.</div>
+              </div>
+            </div>
+            <div class="typing">피클 AI가 답하는 중…</div>
+          </div>
+          <form class="composer room-composer">
+            <div class="mode-row">
+              <div class="segmented">
+                <button type="button">💬 1회 질문</button>
+                <button type="button" class="active">🤝 자동 회의</button>
+              </div>
+              <div class="pills">
+                <button type="button" class="active">4턴</button>
+                <button type="button">6턴</button>
+                <button type="button">8턴</button>
+              </div>
+            </div>
+            <div class="chip-row compact">
+              <span class="chip-label">받는 사람</span>
+              <button class="chip" type="button">🟣 뮤즈</button>
+              <button class="chip active" type="button">🟢 피클</button>
+            </div>
+            <div class="input-row">
+              <textarea rows="1" placeholder="회의 주제를 한 줄로 (4턴)"></textarea>
+              <button class="send" type="button">보내기</button>
+            </div>
+            <p class="hint">4턴 자동 회의 — 뮤즈 기획 → 피클 실행검토를 2바퀴 돌고 피클이 마무리합니다.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
