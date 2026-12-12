@@ -44,7 +44,7 @@
 
   const LABEL = { "agent-room": "메타 뮤즈", pickle: "피클 AI" };
   const SHORT = { "agent-room": "뮤즈", pickle: "피클AI" };
-  const AVATAR = { "agent-room": "뮤", pickle: "피", me: "나" };
+  const AVATAR = { "agent-room": "뮤", muse: "뮤", pickle: "피", me: "나" };
 
   // ---------------------------------------------------------------- 유틸
   function readSession() {
