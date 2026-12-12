@@ -94,7 +94,8 @@
       throw new Error("릴레이에 연결하지 못했어요. Render가 잠들었거나 주소가 다를 수 있어요.");
     }
     if (response.status === 401) {
-      logout("세션이 만료됐어요. 다시 로그인해 주세요.");
+      // 세션이 있을 때만 만료로 처리한다. 로그인 전 요청이 401 을 받아도 로그인 화면을 그대로 둔다.
+      if (state.session) logout("세션이 만료됐어요. 다시 로그인해 주세요.");
       throw new Error("unauthorized");
     }
     let data = {};
@@ -192,8 +193,12 @@
     });
     $("#panel-direct").classList.toggle("hidden", tab !== "direct");
     $("#panel-room").classList.toggle("hidden", tab !== "room");
-    if (tab === "room") loadFeed();
-    else loadDirect();
+    if (tab === "room") {
+      if (state.session) loadFeed();
+      else renderFeed();
+    } else if (state.session) {
+      loadDirect();
+    }
   }
 
   function setTarget(target) {
@@ -544,6 +549,9 @@
   // ---------------------------------------------------------------- 시작
   function boot() {
     wire();
+    // 세션을 먼저 복원한다. 탭 복원이 먼저 요청을 보내 401 로 로그아웃되는 일을 막는다.
+    const session = readSession();
+    if (session) state.session = session;
     state.tab = SS.getItem(K.tab) === "room" ? "room" : "direct";
     state.mode = SS.getItem(K.mode) === "meeting" ? "meeting" : "one";
     const savedTurns = Number(SS.getItem(K.turns));
@@ -556,9 +564,7 @@
     setTurns(state.turns);
     setTab(state.tab);
 
-    const session = readSession();
     if (session) {
-      state.session = session;
       showApp();
       startTimers();
       loadDirect();
