@@ -26,15 +26,20 @@ window.AI_OFFICE_CONFIG = {
 
 여기에는 **클라이언트 ID 와 릴레이 주소만** 넣는다. 공용 키·세션 키는 절대 넣지 않는다.
 
-## 준비 순서
+## 이미 만들어 둔 것 (2026-12-12)
 
-1. Google Cloud Console → **API 및 서비스 → 사용자 인증 정보 → OAuth 클라이언트 ID 만들기(웹 애플리케이션)**
-2. **승인된 JavaScript 원본**에 대시보드 주소를 넣는다.
-   - `https://<깃허브아이디>.github.io`
-   - 로컬 확인용: `http://localhost:8080`
-3. 만든 클라이언트 ID를 `config.js` 와 Render 의 `GOOGLE_CLIENT_ID` 양쪽에 넣는다.
-4. Render 에 릴레이를 배포하고 그 주소를 `config.js` 의 `relayUrl` 에 넣는다.
-5. Render 의 `ALLOWED_ORIGINS` 에 이 대시보드 주소(`https://<아이디>.github.io`)를 넣는다.
+- **저장소**: https://github.com/YamSam92/ai-office-web (Public)
+- **Pages**: `main` / `/` 에서 배포 중 → https://happy-wedding.ai.kr/ai-office-web/
+  (계정의 사용자 사이트에 커스텀 도메인이 걸려 있어 `yamsam92.github.io/ai-office-web/` 도 이 주소로 넘어온다.)
+- **OAuth 클라이언트**: Google Cloud 프로젝트 `history-council-20261014-e7c9` > 이름 **AI 비서실 대시보드**
+  - 클라이언트 ID는 `config.js` 에 들어 있다.
+  - 승인된 JavaScript 원본: `https://happy-wedding.ai.kr`, `https://yamsam92.github.io`, `http://localhost:8080`
+
+## 남은 준비 순서
+
+1. Render 에 `ai-office-relay` 를 배포하고 그 주소를 `config.js` 의 `relayUrl` 에 넣는다(커밋 → Pages 자동 반영).
+2. Render 환경변수에 `ALLOWED_ORIGINS`(대시보드 주소)를 넣는다.
+3. 대시보드에 접속해 구글 로그인 → 탭1에서 1회 질문이 답을 받는지 확인한다.
 
 ## GitHub Pages
 

@@ -119,7 +119,10 @@
       errorNode.textContent = message;
     }
     if (!state.configured) {
-      errorNode.textContent = "config.js 에 릴레이 주소와 구글 클라이언트 ID를 먼저 넣어 주세요.";
+      const missing = [];
+      if (!RELAY || RELAY.includes("REPLACE-WITH")) missing.push("릴레이 주소(relayUrl)");
+      if (!CLIENT_ID || CLIENT_ID.includes("REPLACE-WITH")) missing.push("구글 클라이언트 ID(googleClientId)");
+      errorNode.textContent = `config.js 에 ${missing.join(" · ")} 를 넣어 주세요.`;
     }
   }
 
